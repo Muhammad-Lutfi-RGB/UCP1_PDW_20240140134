@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pemesanan Savora Bites</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    function submitForm() {
+      let nama = document.getElementById("nama").value;
+      let telp = document.getElementById("telp").value;
+      let alamat = document.getElementById("alamat").value;
+      let produk = document.querySelector('input[name="produk"]:checked').value;
+      let menu = document.getElementById("menu").value;
+      let jumlah = document.getElementById("jumlah").value;
+      let tanggal = document.getElementById("tanggal").value;
+
+      alert(
+        "Pesanan berhasil dikirim!\n\n" +
+        "Nama: " + nama + "\nTelp: " + telp +
+        "\nAlamat: " + alamat + "\nProduk: " + produk +
+        "\nMenu: " + menu + "\nJumlah: " + jumlah +
+        "\nTanggal: " + tanggal
+      );
+
+      document.getElementById("orderForm").reset();
+    }
+  </script>
+</head>
+<body>
+  <h1>Form Pemesanan</h1>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="gallery.html">Katalog</a>
+  </nav>
+
+  <form id="orderForm" onsubmit="event.preventDefault(); submitForm();">
+    <label>Nama Pelanggan:</label>
+    <input type="text" id="nama" required><br>
+
+    <label>No. Telepon:</label>
+    <input type="text" id="telp" required><br>
+
+    <label>Alamat Pengiriman:</label>
+    <input type="text" id="alamat" required><br>
+
+    <label>Jenis Produk:</label>
+    <input type="radio" name="produk" value="Makanan" required> Makanan
+    <input type="radio" name="produk" value="Minuman"> Minuman<br>
+
+    <label>Nama Menu:</label>
+    <input type="text" id="menu" required><br>
+
+    <label>Jumlah Pesanan:</label>
+    <input type="number" id="jumlah" required><br>
+
+    <label>Tanggal Pemesanan:</label>
+    <input type="date" id="tanggal" required><br>
+
+    <button type="submit">Pesan</button>
+  </form>
+</body>
+</html>
